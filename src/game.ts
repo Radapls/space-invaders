@@ -1,9 +1,9 @@
 import { InputManager } from './input/inputManager';
-import { CANVAS_WIDTH, CANVAS_HEIGHT, SHIP } from './config';
+import { CANVAS_WIDTH, CANVAS_HEIGHT, SHIP, TARGET } from './config';
 import { createTarget, Target } from './models/target.model';
 import { Renderer } from './render/render';
 import { createShip, Ship } from './models/ship.model';
-import { fetchCommits } from './services/github';
+import { GitHubCommit } from './services/github';
 import { Bullet, createBullet } from './models/bullet.model';
 
 export class Game {
@@ -11,6 +11,8 @@ export class Game {
   private bullet: Bullet;
   private targets: Target[] = [];
   private score = 0;
+  private isGameOver = false;
+  private animationFrame?: number;
 
   private input = new InputManager();
   private renderer: Renderer;
@@ -24,19 +26,33 @@ export class Game {
     this.bullet = createBullet(this.ship);
   }
 
-  async init() {
-    const commits = await fetchCommits();
-    this.targets = commits.map(() => createTarget(this.canvas));
+  init(commits: GitHubCommit[]) {
+    const commitsPerDay = new Map<string, number>();
+    commits.forEach(commit => {
+      const date = commit.commit.author?.date;
+      if (!date) return;
+      const day = date.slice(0, 10);
+      commitsPerDay.set(day, (commitsPerDay.get(day) ?? 0) + 1);
+    });
+    this.targets = commits.map(commit => {
+      const day = commit.commit.author?.date?.slice(0, 10);
+      const count = day ? commitsPerDay.get(day) ?? 1 : 1;
+      const colorIndex = count >= 10 ? 3 : count >= 6 ? 2 : count >= 3 ? 1 : 0;
+      return createTarget(this.canvas, TARGET.COLORS[colorIndex]);
+    });
   }
 
   start() {
-    requestAnimationFrame(() => this.loop());
+    if (this.animationFrame !== undefined) cancelAnimationFrame(this.animationFrame);
+    this.isGameOver = false;
+    this.animationFrame = requestAnimationFrame(this.loop);
   }
 
   private loop = () => {
+    if (this.isGameOver) return;
     this.update();
     this.render();
-    requestAnimationFrame(this.loop);
+    if (!this.isGameOver) this.animationFrame = requestAnimationFrame(this.loop);
   };
 
   private update() {
@@ -105,13 +121,14 @@ export class Game {
         this.ship.y < t.y + t.height &&
         this.ship.y + SHIP.HEIGHT > t.y
       ) {
-        t.destroyed = true;
-        this.score++;
+        this.endGame();
+        return;
       }
     });
   }
 
   private render() {
+    if (this.isGameOver) return;
     if (this.targets.every(t => t.destroyed)) {
       this.endGame();
       return;
@@ -125,8 +142,9 @@ export class Game {
   }
 
   async reset() {
-
-    await this.init();
+    if (this.targets.length === 0) return;
+    if (this.animationFrame !== undefined) cancelAnimationFrame(this.animationFrame);
+    this.isGameOver = false;
     this.ship = createShip(this.canvas);
     this.bullet = createBullet(this.ship);
     this.score = 0;
@@ -142,6 +160,8 @@ export class Game {
   }
 
   private endGame() {
+    if (this.isGameOver) return;
+    this.isGameOver = true;
     this.renderer.clear();
     this.renderer.drawEndGame();
 

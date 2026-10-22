@@ -27,9 +27,26 @@
 
 <body>
   <header class="header">
-    <h1>Radapls Space Invaders</h1>
+    <h1>GitHub Space Invaders</h1>
 
-    <section class="rules">
+    <form id="github-form" class="github-form">
+      <label for="github-user">GitHub username</label>
+      <div class="form-row">
+        <input id="github-user" name="username" type="text" placeholder="octocat" autocomplete="off" required>
+        <button type="submit">Find repositories</button>
+      </div>
+      <label for="github-repo">Repository</label>
+      <div class="form-row repo-row">
+        <select id="github-repo" disabled aria-label="Repository">
+          <option value="">Search for a user first</option>
+        </select>
+        <button id="start-button" type="button" disabled>Play repository</button>
+        <button id="all-commits-button" type="button" disabled>Play all commits</button>
+      </div>
+      <p id="status" role="status">Search for a GitHub user to begin.</p>
+    </form>
+
+    <section id="rules" class="rules" hidden>
       <h2>Reglas de juego</h2>
 
       <ol>
@@ -40,11 +57,11 @@
 
       </ol>
     </section>
-    <button id="reset-button" class="reset-btn">Reiniciar</button>
+    <button id="reset-button" class="reset-btn" hidden>Restart selection</button>
   </header>
 
   <main class="container">
-    <canvas id="canvas" width="800" height="600"></canvas>
+    <canvas id="canvas" width="800" height="600" tabindex="0" aria-label="Space Invaders game" hidden></canvas>
   </main>
 
 

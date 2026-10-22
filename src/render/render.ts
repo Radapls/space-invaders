@@ -1,4 +1,4 @@
-import { BULLET, TARGET } from '../config';
+import { BULLET } from '../config';
 import { Bullet } from '../models/bullet.model';
 import { Ship } from '../models/ship.model';
 import { Target } from '../models/target.model';
@@ -22,7 +22,7 @@ export class Renderer {
   drawTargets(targets: Target[]) {
     targets.forEach(t => {
       if (t.destroyed) return;
-      this.ctx.fillStyle = TARGET.COLORS[Math.floor(Math.random() * TARGET.COLORS.length)];
+      this.ctx.fillStyle = t.color;
       this.ctx.fillRect(t.x, t.y, t.width, t.height);
     });
   }
