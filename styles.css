@@ -46,6 +46,90 @@ body {
   }
 }
 
+.github-form {
+  display: grid;
+  gap: 5px;
+  width: min(680px, calc(100vw - 32px));
+  margin: 0 auto 10px;
+  font-family: "Press Start 2P", cursive;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.github-form input,
+.github-form select {
+  box-sizing: border-box;
+  height: 32px;
+  min-height: 32px;
+  padding: 5px 9px;
+  margin: 0;
+  border: 1px solid #777;
+  border-radius: 2px;
+  color: #111;
+  font-size: 10px;
+  line-height: 20px;
+}
+
+.github-form button {
+  box-sizing: border-box;
+  height: 32px;
+  min-height: 32px;
+  padding: 4px 8px;
+  margin: 0;
+  border: 1px solid #aaa;
+  border-radius: 2px;
+  color: #111;
+  font-size: 9px;
+  white-space: nowrap;
+  line-height: 20px;
+}
+
+.github-form input,
+.github-form select {
+  flex: 1;
+  min-width: 0;
+}
+
+.github-form > label {
+  margin-top: 3px;
+  font-size: 9px;
+  opacity: .8;
+}
+
+.repo-row select { flex: 1 1 auto; }
+.repo-row button { flex: 0 0 auto; }
+
+.github-form button,
+.reset-btn {
+  cursor: pointer;
+}
+
+.github-form button:disabled,
+.github-form select:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+#status {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .header h1 { font-size: 28px; }
+  .form-row { flex-direction: column; }
+  .repo-row button { width: 100%; }
+  .header li { font-size: 10px; line-height: 1.8; }
+  #canvas { width: 95vw; height: auto; }
+}
+
 #canvas
 {
   border: solid white 1px;
