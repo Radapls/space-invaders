@@ -27,10 +27,10 @@ async function request<T>(url: string): Promise<T> {
 }
 
 export const fetchRepos = (username: string): Promise<GitHubRepo[]> =>
-  request<GitHubRepo[]>(`https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`);
+  request<GitHubRepo[]>(`/api/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`);
 
 export const fetchRepoCommits = (repo: string): Promise<GitHubCommit[]> =>
-  request<GitHubCommit[]>(`https://api.github.com/repos/${repo}/commits?per_page=100`);
+  request<GitHubCommit[]>(`/api/repos/${repo}/commits?per_page=100`);
 
 export async function fetchAllCommits(repos: GitHubRepo[]): Promise<GitHubCommit[]> {
   const commits: GitHubCommit[] = [];

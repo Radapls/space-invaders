@@ -1,0 +1,7 @@
+{
+  "name": "space-invaders",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
+  "routes": [{ "pattern": "space-invaders.radapls.com", "custom_domain": true }]
+}

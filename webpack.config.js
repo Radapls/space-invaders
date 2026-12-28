@@ -20,7 +20,9 @@ module.exports = {
     static: path.join(__dirname, 'dist'),
     compress: true,
     port: 3000,
-    hot: true
+    hot: true,
+    // same-origin /api like the Worker serves; unauthenticated locally
+    proxy: [{ context: ['/api'], target: 'https://api.github.com', pathRewrite: { '^/api': '' }, changeOrigin: true }]
   },
 
   module: {
