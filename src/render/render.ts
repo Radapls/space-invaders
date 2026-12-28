@@ -33,6 +33,8 @@ export class Renderer {
     const { width } = ctx.canvas;
         this.ctx.font = 'bold 20px Courier New';
     this.ctx.fillStyle = 'white';
+    this.ctx.textAlign = 'center';
+    this.ctx.textBaseline = 'alphabetic';
     this.ctx.fillText(`Score: ${score}`, width / 2, 30);
   }
 
@@ -53,16 +55,5 @@ export class Renderer {
   }
 
   clear() {
-    this.ctx.clearRect(0, 0, 800,600);
-  }
-
-    drawRestartInstruction() {
-    const ctx = this.ctx;
-    const { width, height } = ctx.canvas;
-    ctx.font = 'bold 24px "Courier New", monospace';
-    ctx.fillStyle = 'yellow';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'bottom';
-    ctx.fillText('Haz clic en el botón Reset para volver a jugar', width / 2, height * 0.75);
-  }
-}
+    this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);
+  }}

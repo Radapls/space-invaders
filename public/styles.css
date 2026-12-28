@@ -1,166 +1,126 @@
-@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
-
 * {
-  font-family: "Press Start 2P", cursive;
-  color: white;
-}
-
-h1 {
-  text-align: center;
-  font-size: 66px;
-}
-
-h2 {
-  text-align: center;
-  font-size: 36px;
+  box-sizing: border-box;
+  margin: 0;
+  font-family: "Press Start 2P", monospace;
 }
 
 body {
-  background-color: #000;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  align-content: center;
-}
-
-.header {
+  min-height: 100dvh;
   display: grid;
-  place-content: center;
-  h1 {
-    font-size: 50px;
-  }
-
-  h2 {
-    font-size: 1.5rem;
-  }
-
-  li {
-    font-size: 1rem;
-  }
-
-  button {
-    margin: 16px 0;
-      padding: 8px;
-      color: black;
-  }
+  grid-template-columns: minmax(0, 1fr);
+  background: #000;
+  color: #fff;
 }
 
-.github-form {
+.menu {
+  place-self: center;
   display: grid;
-  gap: 5px;
-  width: min(680px, calc(100vw - 32px));
-  margin: 0 auto 10px;
-  font-family: "Press Start 2P", cursive;
+  gap: 24px;
+  width: min(440px, 100%);
+  padding: 24px 16px;
+  text-align: center;
 }
 
-.form-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
+h1 {
+  font-size: clamp(22px, 7vw, 32px);
+  line-height: 1.5;
 }
 
-.github-form input,
-.github-form select {
-  box-sizing: border-box;
-  height: 32px;
-  min-height: 32px;
-  padding: 5px 9px;
-  margin: 0;
-  border: 1px solid #777;
-  border-radius: 2px;
-  color: #111;
+.intro,
+.hint,
+#status,
+label {
   font-size: 10px;
-  line-height: 20px;
+  line-height: 1.8;
+  color: #aaa;
 }
 
-.github-form button {
-  box-sizing: border-box;
-  height: 32px;
-  min-height: 32px;
-  padding: 4px 8px;
-  margin: 0;
-  border: 1px solid #aaa;
-  border-radius: 2px;
-  color: #111;
-  font-size: 9px;
-  white-space: nowrap;
-  line-height: 20px;
+form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  text-align: left;
 }
 
-.github-form input,
-.github-form select {
-  flex: 1;
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+input,
+select,
+button {
   min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid #444;
+  border-radius: 4px;
+  background: #111;
+  color: #fff;
+  /* 16px stops iOS zooming into the field */
+  font-size: 16px;
 }
 
-.github-form > label {
-  margin-top: 3px;
-  font-size: 9px;
-  opacity: .8;
-}
-
-.repo-row select { flex: 1 1 auto; }
-.repo-row button { flex: 0 0 auto; }
-
-.github-form button,
-.reset-btn {
+button {
+  font-size: 10px;
   cursor: pointer;
 }
 
-.github-form button:disabled,
-.github-form select:disabled {
+input {
+  flex: 1;
+}
+
+#start-button,
+#all-commits-button {
+  flex: 1;
+}
+
+#start-button:not(:disabled) {
+  border-color: #39d353;
+  background: #39d353;
+  color: #000;
+}
+
+button:disabled,
+select:disabled {
   cursor: not-allowed;
-  opacity: .55;
+  opacity: .45;
 }
 
-#status {
-  min-height: 1.2em;
-  margin: 0;
-  font-size: 9px;
-  line-height: 1.4;
+:focus-visible {
+  outline: 2px solid #39d353;
+  outline-offset: 2px;
 }
 
-@media (max-width: 600px) {
-  .header h1 { font-size: 28px; }
-  .form-row { flex-direction: column; }
-  .repo-row button { width: 100%; }
-  .header li { font-size: 10px; line-height: 1.8; }
-  #canvas { width: 95vw; height: auto; }
+.play {
+  display: none;
 }
 
-#canvas
-{
-  border: solid white 1px;
+body.playing .menu {
+  display: none;
 }
 
-.container {
+/* the game takes the whole screen; the board scales to what is left under the buttons */
+body.playing .play {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px;
+  height: 100dvh;
+  padding: 8px;
+  overflow: hidden;
+}
+
+nav {
   display: flex;
-  justify-content: center;
-  align-items: center;
+  justify-content: space-between;
 }
 
-.main {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  height: 1px;
-  width: 1px;
-  border-radius: 50%;
-  box-shadow: -24vw -44vh 2px 2px #fff, 38vw -4vh 0px 0px #fff,
-    -20vw -48vh 1px 2px #fff, -39vw 38vh 3px 1px #fff, -42vw -11vh 0px 3px #fff,
-    12vw 15vh 3px 3px #fff, 42vw 6vh 3px 2px #fff, -8vw 9vh 0px 2px #fff,
-    34vw -38vh 1px 0px #fff, -17vw 45vh 3px 1px #fff, 22vw -36vh 3px 2px #fff,
-    -42vw 1vh 1px 0px #fff;
-  animation: zoom 10s alternate infinite;
-}
-
-@keyframes zoom {
-  0% {
-    transform: scale(1);
-  }
-  100% {
-    transform: scale(1.5);
-  }
+#canvas {
+  place-self: center;
+  max-width: 100%;
+  max-height: 100%;
+  border: 1px solid #333;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }

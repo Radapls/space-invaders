@@ -1,17 +1,23 @@
-// Relays the only two GitHub calls the game makes, with a token and an edge cache,
+// Relays the only three GitHub calls the game makes, with a token and an edge cache,
 // so visitors no longer share GitHub's 60 requests/hour unauthenticated limit.
 const ALLOWED = /^\/api\/(users\/[\w-]+\/repos|repos\/[\w-]+\/[\w.-]+\/commits)$/;
+const SEARCH = '/api/search/users';
 const PASS = ['content-type', 'x-ratelimit-remaining', 'x-ratelimit-reset'];
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
-    if (request.method !== 'GET' || !ALLOWED.test(url.pathname)) return new Response('Not found', { status: 404 });
+    if (request.method !== 'GET' || !(ALLOWED.test(url.pathname) || url.pathname === SEARCH)) return new Response('Not found', { status: 404 });
 
     // fixed query strings: visitors cannot multiply cache entries
-    const query = url.pathname.endsWith('/repos') ? '?per_page=100&sort=updated' : '?per_page=100';
-    const key = new Request(url.origin + url.pathname.toLowerCase());
+    let query = url.pathname.endsWith('/repos') ? '?per_page=100&sort=updated' : '?per_page=100';
+    if (url.pathname === SEARCH) {
+      const term = (url.searchParams.get('q') ?? '').toLowerCase();
+      if (!/^[a-z0-9-]{2,39}$/.test(term)) return Response.json({ items: [] });
+      query = `?q=${term}+in:login&per_page=8`;
+    }
+    const key = new Request(url.origin + url.pathname.toLowerCase() + query);
     const hit = await caches.default.match(key);
     if (hit) return hit;
 

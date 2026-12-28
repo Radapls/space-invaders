@@ -26,6 +26,9 @@ async function request<T>(url: string): Promise<T> {
   return response.json() as Promise<T>;
 }
 
+export const searchUsers = (query: string): Promise<{ items: { login: string }[] }> =>
+  request(`/api/search/users?q=${encodeURIComponent(query)}`);
+
 export const fetchRepos = (username: string): Promise<GitHubRepo[]> =>
   request<GitHubRepo[]>(`/api/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`);
 

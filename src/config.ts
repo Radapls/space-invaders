@@ -17,6 +17,9 @@ export const BULLET = {
 export const TARGET = {
   WIDTH: 20,
   HEIGHT: 20,
+  GAP: 10,
+  FRONT_ROW_Y: 220,
+  SPEED: 0.25,
   COLORS: ['#39d353', '#26a641', '#006d32', '#0e4429'],
 };
 
